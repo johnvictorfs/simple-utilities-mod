@@ -5,42 +5,44 @@ import me.shedaniel.autoconfig.ConfigHolder;
 import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.johnvictorfs.simple_utilities.config.SimpleUtilitiesConfig;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.text.Text;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.johnvictorfs.simple_utilities.hud.GameInfoHud;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 
 public class SimpleUtilities implements ClientModInitializer {
     private ConfigHolder<SimpleUtilitiesConfig> configHolder;
 
     @Override
     public void onInitializeClient() {
-        /*
-          This code runs as soon as Minecraft is in a mod-load-ready state.
-          However, some things (like resources) may still be unitialized.
-          Proceed with mild caution.
-         */
-        System.out.println("Simple Utilities Mod started.");
-
         this.configHolder = AutoConfig.register(SimpleUtilitiesConfig.class, Toml4jConfigSerializer::new);
 
         this.registerKeybindings();
+        GameInfoHud hud = new GameInfoHud(Minecraft.getInstance());
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
+                Identifier.fromNamespaceAndPath("simple_utilities", "info"),
+                (graphics, deltaTracker) -> hud.draw(graphics));
     }
 
     void registerKeybindings() {
-        KeyBinding toggleHudKey = new KeyBinding(
+        KeyMapping toggleHudKey = new KeyMapping(
                 "key.simple_utilities.toggle_hud",
-                GLFW.GLFW_KEY_K,
-                "key.category.simple_utilities.hud"
+                InputConstants.KEY_K,
+                KeyMapping.Category.register(Identifier.fromNamespaceAndPath("simple_utilities", "hud"))
         );
 
-        KeyBinding toggleHudKeybinding = KeyBindingHelper.registerKeyBinding(toggleHudKey);
+        KeyMapping toggleHudKeybinding = KeyMappingHelper.registerKeyMapping(toggleHudKey);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
 
-            if (toggleHudKeybinding.wasPressed()) {
+            if (toggleHudKeybinding.consumeClick()) {
                 SimpleUtilitiesConfig config = this.configHolder.getConfig();
 
                 String chatMessage = "key.simple_utilities.toggle_hud.chat_message.on";
@@ -48,7 +50,7 @@ public class SimpleUtilities implements ClientModInitializer {
                     chatMessage = "key.simple_utilities.toggle_hud.chat_message.off";
                 }
 
-                client.player.sendMessage(Text.translatable(chatMessage), true);
+                client.player.sendOverlayMessage(Component.translatable(chatMessage));
                 config.statusElements.toggleSimpleUtilitiesHUD = !config.statusElements.toggleSimpleUtilitiesHUD;
                 AutoConfig.getConfigHolder(SimpleUtilitiesConfig.class).save();
             }

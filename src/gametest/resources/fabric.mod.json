@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "simple_utilities_test",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["net.johnvictorfs.simple_utilities.hud.HudClientTest"]
+  }
+}

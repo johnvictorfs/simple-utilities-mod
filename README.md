@@ -1,16 +1,4 @@
-# END OF LIFE
-
-# Consider using an [Simple Hud Enhanced](https://github.com/SoRadGaming/Simple-HUD-Enhanced) instead
-
-*Adding this notice as of commit `5420a64d12e2738df9669c51b035e47e34876068` for the mod linked above*
-
-**This mod is unlikely to receive future changes and has pending unsolved issues I couldn't get around to fixing/adding.**
-
-The mod linked above has more features and lots of unsolved bugs are already fixed. UX is pretty much the same and any feature it has over this one are toggleable if you want a more minimal experience.
-
----
-
-# Simple Utilities Mod (Minecraft 1.15 - 1.20)
+# Simple HUD Utilities (Minecraft 26.3)
 
 Available to download from [Modrinth](https://modrinth.com/mod/simple-hud-utilities) or [Curseforge](https://www.curseforge.com/minecraft/mc-mods/simple-utilities).
 
@@ -45,7 +33,8 @@ A Minecraft Mod that enhances the Game's HUD with some simple utilities like the
 
 ## Installation
 
-- Install [Fabric](https://fabricmc.net/use/).
+- Install Java 25 and [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.3.
+- Install [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 26.3. Cloth Config is bundled; Mod Menu 21 or newer is optional for the settings screen.
 - Download the latest version of Simple Utilities (in the `.jar` file format) from [GitHub](https://github.com/johnvictorfs/simple-utilities-mod/releases/latest) or from [Modrinth](https://modrinth.com/mod/simple-hud-utilities).
 - Move the downloaded file into the `.minecraft/mods` folder.
 
@@ -58,7 +47,8 @@ Building from source
 
 - Clone the project with `git clone https://github.com/johnvictorfs/simple-utilities-mod.git`.
 - Change to the project's directory with `cd simple-utilities-mod`.
-- Run `./gradlew build` to build the mod.
+- Use JDK 25. Run `./gradlew build` to build the mod and run the calculation regression tests.
+- Run `./gradlew runProductionClientGameTest` to test the packaged JAR in Minecraft (requires Xvfb on Linux). Run `./gradlew runClientGameTest` for the development launch. On headless Linux, use `xvfb-run -a ./gradlew runClientGameTest`. Tests cover HUD rendering, equipment/durability, K/F1/F3, sprinting, chat, settings save/reload, dimension conversion and a local multiplayer connection. Packaged-JAR screenshots are in `build/run/productionClientGameTest/screenshots`.
 - The built mod will be located in the `build/libs` folder.
     - There will be two files. Use the one without `sources` in the filename.
 </details>

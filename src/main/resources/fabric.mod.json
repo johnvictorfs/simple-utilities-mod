@@ -24,7 +24,7 @@
   },
   "license": "MIT",
   "icon": "assets/simple_utilities/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "client": [
       "net.johnvictorfs.simple_utilities.SimpleUtilities"
@@ -33,16 +33,14 @@
       "net.johnvictorfs.simple_utilities.config.ModMenuIntegration"
     ]
   },
-  "mixins": [
-    "simple_utilities.mixins.json"
-  ],
   "depends": {
-    "fabricloader": ">=0.15.11",
-    "fabric": "*",
-    "minecraft": ">=1.20.6"
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
   },
   "suggests": {
-    "modmenu": ">=4.0.0"
+    "modmenu": ">=21.0.0"
   },
   "custom": {
     "modmanager": {
