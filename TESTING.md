@@ -1,6 +1,6 @@
 # Minecraft 26.3 validation
 
-Validated on 2026-11-16 with JDK 25 and Mesa llvmpipe on Linux.
+Validated on 2026-12-01 with Temurin 25.0.5.1 and Mesa llvmpipe on Linux. The Mojang launcher manifest listed Java Edition 26.3 as the latest stable release.
 
 ```sh
 ./gradlew build
@@ -16,6 +16,6 @@ Both commands passed. The production test loads `build/libs/simple-hud-utilities
 - Dimension travel verifies Overworld conversion in the Nether and the absence of conversion in the End.
 - A dedicated server bound to localhost accepts a client connection. The test verifies the server name/address HUD values and disconnects cleanly.
 
-Eleven screenshots are generated in `build/run/productionClientGameTest/screenshots/`; runtime logs are in the adjacent `logs/` folder. The HUD, settings, F1/F3, sprint and dimension screenshots were visually reviewed. CI runs the same packaged-JAR test and uploads the artifacts and reports.
+Eleven screenshots are generated in `build/run/productionClientGameTest/screenshots/`; runtime logs are in the adjacent `logs/` folder. All eleven screenshots were visually reviewed. The [in-game HUD](images/ingame_hud.png) and [settings screen](images/settings_hud.png) images are from this run. CI runs the same packaged-JAR test and uploads the artifacts and reports.
 
 This validates the mod in a real client with a software renderer, singleplayer and a local multiplayer server. It does not establish compatibility with every graphics driver, modpack or public server.
