@@ -1,5 +1,11 @@
 name: Publish Release
 on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish
+        required: true
+        type: string
   push:
     tags:
       - '*'
@@ -14,6 +20,8 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
 
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
@@ -37,8 +45,11 @@ jobs:
           echo "MOD_VERSION=$MOD_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Create new releases for GitHub, Modrinth and CurseForge
-        uses: Kir-Antipov/mc-publish@995edadc13559a8b28d0b7e6571229f067ec7659
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
+          environment: client
+          files: build/libs/simple-hud-utilities-${{ steps.mod_version.outputs.MOD_VERSION }}.jar
+          github-tag: ${{ inputs.tag || github.ref_name }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
